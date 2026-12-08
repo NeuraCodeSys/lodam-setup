@@ -2,6 +2,11 @@
 import { readFile } from "node:fs/promises";
 import { install, SetupError } from "../lib/install.mjs";
 import { openSetup, BrowserError } from "../lib/browser.mjs";
+import {
+  startLocalSetup,
+  setupProfile,
+  StartupError,
+} from "../lib/startup.mjs";
 
 if (Number(process.versions.node.split(".")[0]) < 24) {
   console.error("LoDAM setup requires Node.js 24 or newer.");
@@ -9,7 +14,7 @@ if (Number(process.versions.node.split(".")[0]) < 24) {
 }
 const args = process.argv.slice(2);
 if (args.length === 1 && args[0] === "--version") {
-  console.log("0.1.1");
+  console.log("0.1.2");
   process.exit(0);
 }
 if (args.length === 0 || args[0] === "--help") {
@@ -74,13 +79,25 @@ if (args.length === 1 && args[0] === "open") {
     console.log(
       "Downloading and checking the platform package; an existing verified download may be reused.",
     );
-    const result = await install({ release, client: args[2] });
+    const result = await install(
+      { release, client: args[2] },
+      {
+        beforeRegister: async (command) => {
+          console.log(
+            "Starting the standalone installer and checking its browser connection...",
+          );
+          await startLocalSetup(command);
+          console.log("Local setup is responding; the browser was opened.");
+        },
+        serverArgs: setupProfile().args,
+      },
+    );
     if (result.client === "none")
       console.log(
         JSON.stringify(
           {
             mcpServers: {
-              "lodam-setup": { command: result.command, args: [] },
+              "lodam-setup": { command: result.command, args: result.args },
             },
           },
           null,
@@ -90,7 +107,7 @@ if (args.length === 1 && args[0] === "open") {
     else {
       console.log("Registered lodam-setup with " + result.client + ".");
       console.log(
-        "Start a new client session and check its MCP connection. The local browser collects private choices and approval.",
+        "Setup stays running independently. Open your client and ask it to continue after you approve the local plan.",
       );
     }
     console.log(
@@ -98,9 +115,27 @@ if (args.length === 1 && args[0] === "open") {
     );
   } catch (error) {
     console.error(
-      error instanceof SetupError
-        ? (messages[error.code] ?? "Setup failed safely.")
-        : "Setup could not complete. Check local disk space, ownership and installation prerequisites.",
+      error instanceof StartupError
+        ? ({
+            EXISTING_SESSION_ACTIVE:
+              "An earlier installer session is still active under a different host. Finish or cancel that session before upgrading. Existing work and client registration were preserved.",
+            LAUNCHER_MISSING:
+              "The verified package is missing its standalone setup launcher. Client registration was not changed.",
+            LAUNCHER_FAILED:
+              "The standalone setup launcher could not start. Client registration was not changed.",
+            LAUNCHER_EXITED:
+              "The standalone setup process exited before its owner browser endpoint became reachable. Client registration was not changed.",
+            SESSION_NOT_READY:
+              "The standalone setup process started, but its owner browser endpoint did not become ready. Client registration was not changed.",
+            BROWSER_NOT_OPENED:
+              "The setup endpoint responded, but the desktop browser could not be opened. Server/container browser connections require their supported protected connection. Client registration was not changed.",
+            UNSUPPORTED_PROFILE:
+              "This user profile cannot be passed safely to the bundled runtime. Client registration was not changed.",
+          }[error.code] ??
+            "Local setup startup failed. Client registration was not changed.")
+        : error instanceof SetupError
+          ? (messages[error.code] ?? "Setup failed safely.")
+          : "Setup could not complete. Check local disk space, ownership and installation prerequisites.",
     );
     process.exitCode = 1;
   }

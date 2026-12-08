@@ -476,3 +476,35 @@ test("a writable-by-others cache is rejected before downloading", async (t) => {
   );
   assert.equal(p.calls.download, 0);
 });
+
+test("standalone readiness precedes client registration and failure cannot report registration success", async (t) => {
+  const root = join(await fixture(t), "cache"),
+    p = ports();
+  let checked = false;
+  p.serverArgs = ["--native-mcp-stdio=/synthetic/private-channel"];
+  const original = p.runClient;
+  p.runClient = async (client, args) => {
+    if (args[0] === "mcp") assert.equal(checked, true);
+    await original(client, args);
+  };
+  p.beforeRegister = async () => {
+    checked = true;
+  };
+  const result = await install(
+    { release: release(), client: "codex", target: "linux-x64", root },
+    p,
+  );
+  assert.deepEqual(result.args, p.serverArgs);
+  assert.equal(p.calls.run[1][1].at(-1), p.serverArgs[0]);
+  p.calls.run = [];
+  p.beforeRegister = async () => {
+    throw Error("synthetic startup failed");
+  };
+  await assert.rejects(
+    install(
+      { release: release(), client: "codex", target: "linux-x64", root },
+      p,
+    ),
+  );
+  assert.equal(p.calls.run.length, 1);
+});

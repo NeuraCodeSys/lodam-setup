@@ -8,6 +8,8 @@ import { promisify } from "node:util";
 import { createInterface } from "node:readline";
 import { setTimeout as delay } from "node:timers/promises";
 import { install, runClient } from "../lib/install.mjs";
+import { startLocalSetup, setupProfile } from "../lib/startup.mjs";
+import { openSetup } from "../lib/browser.mjs";
 assert.equal(process.env.LODAM_SYNTHETIC_FIXTURE, "1");
 const root = process.env.LODAM_PUBLIC_TEST_ROOT;
 assert.equal(dirname(root), tmpdir());
@@ -34,6 +36,7 @@ const runner = (command, args, options) =>
   });
 const run = (client, args) => runClient(client, args, process.platform, runner);
 let child,
+  owner,
   registered = false;
 try {
   const release = JSON.parse(
@@ -41,7 +44,22 @@ try {
   );
   const result = await install(
     { release, client: "claude", root: join(root, "cache") },
-    { runClient: run },
+    {
+      runClient: run,
+      beforeRegister: (command) =>
+        startLocalSetup(
+          command,
+          { home: profile },
+          {
+            spawn: (...parameters) => {
+              owner = spawn(...parameters);
+              return owner;
+            },
+            launch: async () => {},
+          },
+        ),
+      serverArgs: setupProfile(profile).args,
+    },
   );
   registered = true;
   let found = false;
@@ -51,16 +69,13 @@ try {
     try {
       const value = JSON.parse(await fs.readFile(file, "utf8"));
       if (value.mcpServers?.["lodam-setup"]?.command === result.command) {
-        assert.deepEqual(value.mcpServers["lodam-setup"].args, []);
+        assert.deepEqual(value.mcpServers["lodam-setup"].args, result.args);
         // Synthetic fixture only: acknowledge this new temporary folder and isolate
         // the Java profile. Customer bootstrap never changes client trust or env.
         value.projects ??= {};
         value.projects[root] = {
           ...value.projects[root],
           hasTrustDialogAccepted: true,
-        };
-        value.mcpServers["lodam-setup"].env = {
-          JAVA_TOOL_OPTIONS: "-Djava.awt.headless=true -Duser.home=" + profile,
         };
         await fs.writeFile(file, JSON.stringify(value), { mode: 0o600 });
         found = true;
@@ -90,21 +105,14 @@ try {
     /[✓✔]\s+Connected\b/.test(health.stdout),
     "Actual Claude must report the installed MCP connected.",
   );
-  const previousChannel = join(profile, ".lodam/setup-channel.json");
-  for (let i = 0; i < 100; i++) {
-    try {
-      await fs.stat(previousChannel);
-    } catch (error) {
-      if (error.code === "ENOENT") break;
-      throw error;
-    }
-    await delay(100);
-  }
-  await assert.rejects(fs.stat(previousChannel), { code: "ENOENT" });
+  await openSetup(
+    { profile: join(profile, ".lodam") },
+    { launch: async () => {} },
+  );
   console.log(
     "PASS actual Claude CLI health check: the installed native MCP connected without a model key.",
   );
-  child = spawn(result.command, [], {
+  child = spawn(result.command, result.args, {
     env: {
       ...process.env,
       JAVA_TOOL_OPTIONS: "-Djava.awt.headless=true -Duser.home=" + profile,
@@ -173,22 +181,40 @@ try {
     assert.equal(JSON.stringify(value).includes(root), false);
   const channel = join(profile, ".lodam/setup-channel.json");
   assert.ok((await fs.stat(channel)).isFile());
+  const disconnected = new Promise((resolve) => child.once("exit", resolve));
   child.stdin.end();
-  for (let i = 0; i < 100; i++) {
-    try {
-      await fs.stat(channel);
-    } catch (error) {
-      if (error.code === "ENOENT") break;
-      throw error;
-    }
-    await delay(100);
-  }
-  await assert.rejects(fs.stat(channel), { code: "ENOENT" });
+  await disconnected;
+  await openSetup(
+    { profile: join(profile, ".lodam") },
+    { launch: async () => {} },
+  );
   await run("claude", ["mcp", "remove", "--scope", "user", "lodam-setup"]);
   registered = false;
   console.log(
-    "PASS public native MCP: zero-argument startup, six tools, approval denial, private output, owned shutdown and client removal. No model account/key was used.",
+    "PASS public standalone setup: ready before client registration, six tools, approval denial, private output and client removal; browser still responds after client disconnect. No model account/key was used.",
   );
+  if (process.env.LODAM_NATIVE_BROWSER_HARNESS) {
+    const harness = process.env.LODAM_NATIVE_BROWSER_HARNESS;
+    await exec(process.execPath, [harness], {
+      cwd: dirname(dirname(harness)),
+      timeout: 600000,
+      maxBuffer: 1024 * 1024,
+      env: {
+        ...process.env,
+        LODAM_NATIVE_AUTO_MCP: "1",
+        LODAM_NATIVE_EXISTING_SETUP: "1",
+        LODAM_NATIVE_EXECUTABLE: result.command,
+        LODAM_NATIVE_CHANNEL: join(profile, ".lodam/setup-channel.json"),
+        LODAM_NATIVE_TEST_HOME: process.env.LODAM_PUBLIC_NATIVE_HOME,
+        LODAM_NATIVE_FACTORS: process.env.LODAM_PUBLIC_NATIVE_FACTORS,
+        LODAM_NATIVE_VERIFY_CLEANUP: "1",
+        LODAM_NATIVE_VERIFY_RESTART: "1",
+      },
+    });
+    console.log(
+      "PASS full MCP-driven native installation from the public package: owner MFA, handover, installer removal and ordinary restart.",
+    );
+  }
 } finally {
   if (child && child.exitCode === null) {
     child.stdin.end();
@@ -202,5 +228,11 @@ try {
       "user",
       "lodam-setup",
     ]).catch(() => {});
+  if (owner && owner.exitCode === null) {
+    owner.ref();
+    const stopped = new Promise((resolve) => owner.once("exit", resolve));
+    owner.kill("SIGTERM");
+    await stopped;
+  }
   await fs.rm(root, { recursive: true, force: true });
 }
