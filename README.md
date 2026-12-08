@@ -24,6 +24,18 @@ claude mcp remove --scope user lodam-setup
 
 Then use the installed LoDAM application shortcut. Day-to-day DAM assistance has independent user/group permissions; setup does not grant permanent administrator access.
 
+## Reopen the current local setup screen
+
+Keep the MCP client running. If an old browser tab refuses the connection, run this in the normal desktop terminal:
+
+```sh
+npx --yes --prefer-online https://github.com/NeuraCodeSys/lodam-setup/archive/refs/heads/main.tar.gz open
+```
+
+Version 0.1.1 reads the owner-private current session, verifies its authenticated loopback endpoint and opens that session without printing the capability URL. It does not start another installer or approve changes. A closed session produces a fixed diagnostic instead. Do not post complete session links in chat or public issues.
+
+This `open` command handles the current computer's default profile. Server/VM/Docker deployments need their own protected browser connection. That automatic connection path is **not implemented yet**; see [deployment profiles and required acceptance](docs/DEPLOYMENT-PROFILES.md). A desktop check does not establish server/container support.
+
 ## Codex and other compatible clients
 
 For Codex, use the same installer with `--client codex`:
@@ -50,7 +62,7 @@ These are **unsigned testing builds**, not publisher-signed production releases.
 
 ## Local development and publication
 
-Run `npm test` and `npm run test:coverage` locally with Node 24+. The current suite passes 23 Node tests with 86.93% line and 93.27% branch coverage overall; the install core measures 100% line coverage. Four local Python publication tests pass with `python3 -B -m unittest discover -s scripts -p 'test_*.py'`. Tests cover failed checksums/sizes, download origins, platform selection, argument handling, cache recovery and registration boundaries using synthetic fixtures. Protocol and native Linux installation evidence for the compiled application is recorded with its release.
+Run `npm test` and `npm run test:coverage` locally with Node 24+. The current suite passes 32 Node tests with 87.78% line and 92.26% branch coverage overall; install and browser helpers measure 100% line coverage. Four local Python publication tests pass with `python3 -B -m unittest discover -s scripts -p 'test_*.py'`. Tests cover failed checksums/sizes, download origins, platform selection, argument handling, cache recovery and registration boundaries using synthetic fixtures. Protocol and native Linux installation evidence for the compiled application is recorded with its release.
 
 The optional `scripts/verify-claude-registration.mjs` accepts `LODAM_CLAUDE_CLI` and checks the actual CLI in a temporary configuration directory. `scripts/verify-public-release.mjs` additionally needs `LODAM_SYNTHETIC_FIXTURE=1` and a fresh `LODAM_PUBLIC_TEST_ROOT=/tmp/lodam-public-install-<name>` on Linux. It downloads real public binaries, so allow download/extraction space. Its synthetic client/profile deliberately acknowledges only its own temporary test folder and supplies a headless Java profile; the customer bootstrap never changes trust settings. These tests make no model request.
 
@@ -59,3 +71,5 @@ For proxy-only networks, Node's `NODE_USE_ENV_PROXY=1` enables its existing prox
 The manual publication workflow only promotes existing, locally verified compiled packages. It checks pinned sizes/checksums before exposing a draft release. It runs no tests, scans or source builds. Its temporary artifact URLs are a publisher transfer mechanism and are not used by customer installations. Never supply production credentials or customer data as workflow inputs. Future publication should use the publisher's approved artifact source and signing process.
 
 This repository is proprietary. Public visibility grants no open-source license. Preserve the third-party notices shipped in compiled packages.
+
+The optional local `scripts/verify-browser-session.mjs` accepts `LODAM_SYNTHETIC_FIXTURE=1`, `LODAM_JAVA_BINARY` and `LODAM_INSTALLER_JAR`. It checks the browser helper against a real temporary companion with a synthetic payload manifest, verifies closed-session rejection and performs no provisioning. Deployment profile changes remain subject to the gate above.
