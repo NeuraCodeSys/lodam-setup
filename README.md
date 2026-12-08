@@ -1,17 +1,57 @@
 # LoDAM Setup
 
-Public distribution entry point for the proprietary LoDAM setup MCP. LoDAM application source remains in its private development repository. Customers receive compiled installers; no source clone or production credentials are required.
+Install the local setup MCP for the proprietary LoDAM DAM. Customers receive compiled native software; the application source stays private.
 
-## Intended installation experience
+## Install with Claude Code
 
-One installation command downloads the correct Windows, macOS or Linux package, checks its integrity and registers the local setup MCP in a compatible client. The client uses its own model access. The MCP opens the local setup screen for private choices, explicit approval and owner sign-in/MFA. Verified handover removes temporary setup components. Ordinary DAM assistance has independent user/group permissions.
+Use a normal terminal with **Node.js 24 or newer**, npm and your Claude Code CLI installed. Claude uses its own sign-in/subscription; LoDAM does not request a model API key.
 
-## Distribution status
+```sh
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/heads/main.tar.gz install --client claude
+```
 
-The public bootstrap command and release assets are not published yet. Do not treat repository creation or existing private testing artifacts as an available one-command installer. Publish the command only after its complete download, verification, registration and native launch flow has passed local tests.
+This downloads the platform package, verifies its pinned size/SHA-256, extracts the bundled runtime and registers `lodam-setup` in Claude's user configuration. No repository clone, GitHub sign-in, Java, Docker, PostgreSQL or Keycloak installation is required. The public bootstrap code is small; it does not contain the DAM source.
 
-## Repository boundary
+Start a **new Claude session**, run `/mcp` and check `lodam-setup`. The MCP starts the local installer and opens its private browser screen when desktop browsing is available. Tell Claude:
 
-This repository is for the small installer/bootstrap, public installation documentation and approved compiled releases. Do not copy the DAM source, private repository history, CI credentials, signing keys, customer data or production configuration here. Public availability does not grant an open-source license. Preserve required dependency notices in distributed binaries.
+> Use lodam-setup to install LoDAM. Guide me through the local choices. After I approve the installation plan in the browser, complete installation, verify it and hand over. Stop when I need to sign in or complete MFA.
 
-Windows/macOS execution, live consumer-client compatibility and production publisher signing/notarization require their own recorded evidence. Existing packages are unsigned testing builds.
+Enter passwords, owner details and recovery material only in the local browser. After verified handover, remove the temporary connection:
+
+```sh
+claude mcp remove --scope user lodam-setup
+```
+
+Then use the installed LoDAM application shortcut. Day-to-day DAM assistance has independent user/group permissions; setup does not grant permanent administrator access.
+
+## Codex and other compatible clients
+
+For Codex, use the same installer with `--client codex`:
+
+```sh
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/heads/main.tar.gz install --client codex
+```
+
+For clients with their own configuration interface, `--client none` installs the native program and prints local stdio JSON. Keep that JSON in client settings rather than model chat. A client must be able to launch a local MCP program. A cloud-only website without that capability cannot execute it directly.
+
+## Computers and prerequisites
+
+Windows x64, macOS Intel/Apple Silicon and Linux x64 packages are supplied. Windows extraction uses PowerShell, macOS uses the built-in `ditto`, and Linux needs `unzip`. Allow approximately 3 GiB free disk before bootstrap extraction, plus asset/backup space. The native installer checks at least 4 GiB RAM and 2 GiB remaining disk before provisioning. All services are local by default.
+
+An existing client entry is not silently replaced. If registration reports a conflict, inspect/remove the old `lodam-setup` entry through that client and rerun. Verified packages are reused after registration failures. Interrupted downloads are discarded; consumed setup binaries are not reused.
+
+For a computer without Node/npm, download the matching compiled ZIP from [Releases](https://github.com/NeuraCodeSys/lodam-setup/releases), extract the whole package and open its native setup application. Node is a prerequisite of the npm bootstrap route, not of the installed DAM.
+
+## Testing release status
+
+The first public release is being prepared. Do not treat the command as available until `testing-ffe5eb09f27b` is published with all four native ZIPs and checksums.
+
+These are **unsigned testing builds**, not publisher-signed production releases. SHA-256 checks provide pinned package integrity; they are not publisher signing or notarization. Windows/macOS execution and actual consumer-client acceptance require their own recorded evidence. Respect operating-system and organization software policies.
+
+## Local development and publication
+
+Run `npm test` and `npm run test:coverage` locally with Node 24+. Tests cover failed checksums/sizes, download origins, platform selection, argument handling, cache recovery and registration boundaries using synthetic fixtures. Protocol and native Linux installation evidence for the compiled application is recorded with its release.
+
+The manual publication workflow only promotes existing, locally verified compiled packages. It checks pinned sizes/checksums before exposing a draft release. It runs no tests, scans or source builds. Its temporary artifact URLs are a publisher transfer mechanism and are not used by customer installations. Never supply production credentials or customer data as workflow inputs. Future publication should use the publisher's approved artifact source and signing process.
+
+This repository is proprietary. Public visibility grants no open-source license. Preserve the third-party notices shipped in compiled packages.

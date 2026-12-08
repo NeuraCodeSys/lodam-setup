@@ -1,0 +1,41 @@
+name: Publish verified testing binaries
+on:
+  workflow_dispatch:
+    inputs:
+      linux_url:
+        description: Temporary HTTPS source for the verified Linux artifact archive
+        required: true
+        type: string
+      windows_url:
+        description: Temporary HTTPS source for the verified Windows artifact archive
+        required: true
+        type: string
+      macos_intel_url:
+        description: Temporary HTTPS source for the verified Intel macOS artifact archive
+        required: true
+        type: string
+      macos_arm_url:
+        description: Temporary HTTPS source for the verified Apple Silicon artifact archive
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: publish-verified-testing
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Publish the pinned compiled packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LODAM_LINUX_URL: ${{ inputs.linux_url }}
+          LODAM_WINDOWS_URL: ${{ inputs.windows_url }}
+          LODAM_MACOS_INTEL_URL: ${{ inputs.macos_intel_url }}
+          LODAM_MACOS_ARM_URL: ${{ inputs.macos_arm_url }}
+        run: python3 scripts/publish-testing.py
