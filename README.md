@@ -12,7 +12,7 @@ npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/heads/main.ta
 
 This downloads the platform package, verifies its pinned size/SHA-256, extracts the bundled runtime and registers `lodam-setup` in Claude's user configuration. No repository clone, GitHub sign-in, Java, Docker, PostgreSQL or Keycloak installation is required. The public bootstrap code is small; it does not contain the DAM source.
 
-Start a **new Claude session**, run `/mcp` and check `lodam-setup`. The MCP starts the local installer and opens its private browser screen when desktop browsing is available. Tell Claude:
+Start a **new Claude session**, accept its normal folder-trust prompt only for a folder you trust, then run `/mcp` and check `lodam-setup`. Claude does not check MCP servers in an untrusted folder. The MCP starts the local installer and opens its private browser screen when desktop browsing is available. Tell Claude:
 
 > Use lodam-setup to install LoDAM. Guide me through the local choices. After I approve the installation plan in the browser, complete installation, verify it and hand over. Stop when I need to sign in or complete MFA.
 
@@ -44,13 +44,17 @@ For a computer without Node/npm, download the matching compiled ZIP from [Releas
 
 ## Testing release status
 
-The first public release is being prepared. Do not treat the command as available until `testing-ffe5eb09f27b` is published with all four native ZIPs and checksums.
+The [first public testing release](https://github.com/NeuraCodeSys/lodam-setup/releases/tag/testing-ffe5eb09f27b) is published with all four native ZIPs and checksums. The public bootstrap was downloaded through `npx` and reported version `0.1.0`. A Linux integration check downloaded the release, verified/extracted it, registered its native command in Claude Code 2.1.337 and received a connected MCP health status without a model key. It also checked six tools, unapproved apply denial, private output, owned shutdown and client removal. This did not run a model conversation.
 
 These are **unsigned testing builds**, not publisher-signed production releases. SHA-256 checks provide pinned package integrity; they are not publisher signing or notarization. Windows/macOS execution and actual consumer-client acceptance require their own recorded evidence. Respect operating-system and organization software policies.
 
 ## Local development and publication
 
-Run `npm test` and `npm run test:coverage` locally with Node 24+. Tests cover failed checksums/sizes, download origins, platform selection, argument handling, cache recovery and registration boundaries using synthetic fixtures. Protocol and native Linux installation evidence for the compiled application is recorded with its release.
+Run `npm test` and `npm run test:coverage` locally with Node 24+. The current suite passes 23 Node tests with 86.93% line and 93.27% branch coverage overall; the install core measures 100% line coverage. Four local Python publication tests pass with `python3 -B -m unittest discover -s scripts -p 'test_*.py'`. Tests cover failed checksums/sizes, download origins, platform selection, argument handling, cache recovery and registration boundaries using synthetic fixtures. Protocol and native Linux installation evidence for the compiled application is recorded with its release.
+
+The optional `scripts/verify-claude-registration.mjs` accepts `LODAM_CLAUDE_CLI` and checks the actual CLI in a temporary configuration directory. `scripts/verify-public-release.mjs` additionally needs `LODAM_SYNTHETIC_FIXTURE=1` and a fresh `LODAM_PUBLIC_TEST_ROOT=/tmp/lodam-public-install-<name>` on Linux. It downloads real public binaries, so allow download/extraction space. Its synthetic client/profile deliberately acknowledges only its own temporary test folder and supplies a headless Java profile; the customer bootstrap never changes trust settings. These tests make no model request.
+
+For proxy-only networks, Node's `NODE_USE_ENV_PROXY=1` enables its existing proxy environment settings. The Cloud verification needed that setting. Do not disable TLS verification.
 
 The manual publication workflow only promotes existing, locally verified compiled packages. It checks pinned sizes/checksums before exposing a draft release. It runs no tests, scans or source builds. Its temporary artifact URLs are a publisher transfer mechanism and are not used by customer installations. Never supply production credentials or customer data as workflow inputs. Future publication should use the publisher's approved artifact source and signing process.
 
