@@ -7,7 +7,7 @@ Install the local setup MCP for the proprietary LoDAM DAM. Customers receive com
 Use a normal terminal with **Node.js 24 or newer**, npm and your Claude Code CLI installed. Claude uses its own sign-in/subscription; LoDAM does not request a model API key.
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/heads/main.tar.gz install --client claude
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.1.tar.gz install --client claude
 ```
 
 This downloads the platform package, verifies its pinned size/SHA-256, extracts the bundled runtime and registers `lodam-setup` in Claude's user configuration. No repository clone, GitHub sign-in, Java, Docker, PostgreSQL or Keycloak installation is required. The public bootstrap code is small; it does not contain the DAM source.
@@ -29,10 +29,10 @@ Then use the installed LoDAM application shortcut. Day-to-day DAM assistance has
 Keep the MCP client running. If an old browser tab refuses the connection, run this in the normal desktop terminal:
 
 ```sh
-npx --yes --prefer-online https://github.com/NeuraCodeSys/lodam-setup/archive/refs/heads/main.tar.gz open
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.1.tar.gz open
 ```
 
-Version 0.1.1 reads the owner-private current session, verifies its authenticated loopback endpoint and opens that session without printing the capability URL. It does not start another installer or approve changes. A closed session produces a fixed diagnostic instead. Do not post complete session links in chat or public issues.
+Use the versioned URL: npm can reuse an older bootstrap from an unchanged `main` archive URL. Version 0.1.1 reads the owner-private current session, verifies its authenticated loopback endpoint and opens that session without printing the capability URL. It does not start another installer or approve changes. A closed session produces a fixed diagnostic instead. Do not post complete session links in chat or public issues.
 
 This `open` command handles the current computer's default profile. Server/VM/Docker deployments need their own protected browser connection. That automatic connection path is **not implemented yet**; see [deployment profiles and required acceptance](docs/DEPLOYMENT-PROFILES.md). A desktop check does not establish server/container support.
 
@@ -41,7 +41,7 @@ This `open` command handles the current computer's default profile. Server/VM/Do
 For Codex, use the same installer with `--client codex`:
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/heads/main.tar.gz install --client codex
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.1.tar.gz install --client codex
 ```
 
 For clients with their own configuration interface, `--client none` installs the native program and prints local stdio JSON. Keep that JSON in client settings rather than model chat. A client must be able to launch a local MCP program. A cloud-only website without that capability cannot execute it directly.
