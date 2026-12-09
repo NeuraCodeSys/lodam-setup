@@ -7,7 +7,7 @@ Install the local setup MCP for the proprietary LoDAM DAM. Customers receive com
 Use a normal terminal with **Node.js 24 or newer**, npm and your Claude Code CLI installed. Claude uses its own sign-in/subscription; LoDAM does not request a model API key.
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.4.tar.gz install --client claude
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.5.tar.gz install --client claude
 ```
 
 This downloads the platform package, verifies its pinned size/SHA-256, extracts the bundled runtime, starts a standalone installer, verifies its authenticated local endpoint and opens the browser. Only then does it register `lodam-setup` in Claude's user configuration. No repository clone, GitHub sign-in, Java, Docker, PostgreSQL or Keycloak installation is required. The public bootstrap code is small; it does not contain the DAM source.
@@ -29,7 +29,7 @@ Then use the installed LoDAM application shortcut. Day-to-day DAM assistance has
 If a browser tab was closed, this optional recovery command reopens a responding setup screen. It is not a required installation step:
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.4.tar.gz open
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.5.tar.gz open
 ```
 
 Use the versioned URL: npm can reuse an older bootstrap from an unchanged `main` archive URL. Version 0.1.2 reads the owner-private current session, verifies its authenticated loopback endpoint and opens that session without printing the capability URL. It does not start another installer or approve changes. A closed session produces a fixed diagnostic instead. Do not post complete session links in chat or public issues.
@@ -41,7 +41,7 @@ This `open` command handles the current computer's default profile. Server/VM/Do
 For Codex, use the same installer with `--client codex`:
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.4.tar.gz install --client codex
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.5.tar.gz install --client codex
 ```
 
 For clients with their own configuration interface, `--client none` installs the native program and prints local stdio JSON. Keep that JSON in client settings rather than model chat. A client must be able to launch a local MCP program. A cloud-only website without that capability cannot execute it directly.
@@ -56,9 +56,9 @@ For a computer without Node/npm, download the matching compiled ZIP from [Releas
 
 ## Testing release status
 
-The current testing build comes from source commit `a162b59bf6821b2720d103932c53d7884cf429ef`, published as [testing-a162b59bf682](https://github.com/NeuraCodeSys/lodam-setup/releases/tag/testing-a162b59bf682). Version 0.1.4 adds separate asset/PostgreSQL locations, administrator location visibility, reviewed storage relocation, existing-library updates and six group/claim administration MCP permissions. These builds remain unsigned testing software. Signed-in MCP clients use their own subscriptions; direct model APIs remain an explicit advanced choice.
+The current testing build comes from source commit `160de95282424e8ec7756f12640130936eb0f846`, published as [testing-160de9528242](https://github.com/NeuraCodeSys/lodam-setup/releases/tag/testing-160de9528242). Version 0.1.5 includes the merged simplified assistant, connections bounded by the validated DAM session, current-group profile choices, configurable local-model endpoints, local model detection and complete private MCP client settings. Fresh browser chat starts with key-free Ollama; saved model settings retain their provider. A compatible local model service and downloaded model must already be running to use that optional route. External signed-in MCP apps use their own subscriptions and do not require a model API key in LoDAM.
 
-See [the v0.1.4 installation and permission test steps](docs/TEST-V0.1.4.md), including public-download and actual Claude Code health evidence. The pinned public bootstrap reports `0.1.4`; the Linux public package passed anonymous download, pinned integrity, native extraction, real client registration and six-tool/approval checks without a model key. No paid-model conversation was made.
+See [the v0.1.5 fresh installation and assistant test steps](docs/TEST-V0.1.5.md). The final GitHub-built Linux package passed a new installation with separate storage, real owner sign-in/MFA, handover, installer removal and ordinary restart. Its installed UI/backend passed model detection, a key-free Ollama protocol fixture, generated client configuration/SDK execution, all six administrator operations, unchecked-permission denial and revocation. No built-frontend adapter or manually substituted JAR was used for these final package checks. These are unsigned testing packages. Windows/macOS native execution, live model conversations and publisher signing remain separate acceptance work.
 
 ### Clean reinstall
 
@@ -66,10 +66,12 @@ A clean install creates a new empty library and new owner setup. Stop and close 
 
 ### Update an existing library
 
-To preserve the catalog, identities and originals, the same native package offers **Update an existing library**. The bootstrap can select that screen directly:
+**Version 0.1.5 introduces catalog migration 40. The current native updater rejects a stock v0.1.4 schema-39 installation. Use a fresh empty installation for this test; do not overwrite or downgrade its database.** A JAR manually installed on one computer does not update the public installer.
+
+For a source and target with identical catalog migration inventories, the same native package offers **Update an existing library**. The bootstrap can select that screen directly:
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.4.tar.gz update --client codex
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.5.tar.gz update --client codex
 ```
 
 Use `--client claude` for Claude Code. `update` without a client opens the guided browser update without registering a client. Select the existing installation and a new private backup file outside its folders. Stop and close LoDAM before applying. Local review/approval remains required; no new owner or organization is created. The current updater accepts identical catalog migrations, PostgreSQL major and Keycloak version; other migrations require separate verified procedures. It keeps a startup barrier during interruption and restores the previous program/settings if its pre-handover readiness validation fails.
