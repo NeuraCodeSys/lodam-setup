@@ -24,7 +24,7 @@ if (updating) {
   if (args.length === 1) args.push("--client", "none");
 }
 if (args.length === 1 && args[0] === "--version") {
-  console.log("0.1.6");
+  console.log("0.1.7");
   process.exit(0);
 }
 if (args.length === 0 || args[0] === "--help") {
