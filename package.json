@@ -1,6 +1,6 @@
 {
   "name": "lodam-setup",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Local installer bootstrap for the proprietary LoDAM setup MCP",
   "type": "module",
   "license": "UNLICENSED",

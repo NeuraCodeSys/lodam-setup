@@ -14,7 +14,7 @@ if (Number(process.versions.node.split(".")[0]) < 24) {
 }
 const args = process.argv.slice(2);
 if (args.length === 1 && args[0] === "--version") {
-  console.log("0.1.2");
+  console.log("0.1.3");
   process.exit(0);
 }
 if (args.length === 0 || args[0] === "--help") {

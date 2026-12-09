@@ -7,7 +7,7 @@ Install the local setup MCP for the proprietary LoDAM DAM. Customers receive com
 Use a normal terminal with **Node.js 24 or newer**, npm and your Claude Code CLI installed. Claude uses its own sign-in/subscription; LoDAM does not request a model API key.
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.2.tar.gz install --client claude
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.3.tar.gz install --client claude
 ```
 
 This downloads the platform package, verifies its pinned size/SHA-256, extracts the bundled runtime, starts a standalone installer, verifies its authenticated local endpoint and opens the browser. Only then does it register `lodam-setup` in Claude's user configuration. No repository clone, GitHub sign-in, Java, Docker, PostgreSQL or Keycloak installation is required. The public bootstrap code is small; it does not contain the DAM source.
@@ -29,7 +29,7 @@ Then use the installed LoDAM application shortcut. Day-to-day DAM assistance has
 If a browser tab was closed, this optional recovery command reopens a responding setup screen. It is not a required installation step:
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.2.tar.gz open
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.3.tar.gz open
 ```
 
 Use the versioned URL: npm can reuse an older bootstrap from an unchanged `main` archive URL. Version 0.1.2 reads the owner-private current session, verifies its authenticated loopback endpoint and opens that session without printing the capability URL. It does not start another installer or approve changes. A closed session produces a fixed diagnostic instead. Do not post complete session links in chat or public issues.
@@ -41,7 +41,7 @@ This `open` command handles the current computer's default profile. Server/VM/Do
 For Codex, use the same installer with `--client codex`:
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.2.tar.gz install --client codex
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.3.tar.gz install --client codex
 ```
 
 For clients with their own configuration interface, `--client none` installs the native program and prints local stdio JSON. Keep that JSON in client settings rather than model chat. A client must be able to launch a local MCP program. A cloud-only website without that capability cannot execute it directly.
@@ -55,6 +55,10 @@ An older active installer without standalone ownership evidence is preserved; fi
 For a computer without Node/npm, download the matching compiled ZIP from [Releases](https://github.com/NeuraCodeSys/lodam-setup/releases), extract the whole package and open its native setup application. Node is a prerequisite of the npm bootstrap route, not of the installed DAM.
 
 ## Testing release status
+
+The [current unsigned testing release](https://github.com/NeuraCodeSys/lodam-setup/releases/tag/testing-c6894d16e66c) contains all four native ZIPs and checksums from corrected source commit `c6894d16e66cb6b6175e0dd2d8dcd3427cd37e12`. Version 0.1.3 includes the installed-provider identity setup completion fix and the runtime Assistant route correction: signed-in MCP app by default, direct APIs only by explicit selection, and key-free local Ollama. A consumer subscription conversation remains in its compatible MCP app; subscription-backed in-browser chat is not implemented. Existing runtime MCP connections still have their separate short-lived group-scoped authorization.
+
+For a replacement test installation, stop the old LoDAM launcher, preserve its customer folder, remove its old application shortcut and choose an empty folder in the new installer. The bootstrap is not an in-place library updater. Reinstalling an older version does not apply the correction.
 
 The [first public testing release](https://github.com/NeuraCodeSys/lodam-setup/releases/tag/testing-a67429a244c9) is published with all four native ZIPs and checksums. The v0.1.2 bootstrap starts the companion independently of client lifetime; v0.1.0 only registered the client and is superseded. A Linux integration check downloaded the release, verified/extracted it, started its standalone companion, registered a channel-bound native command in Claude Code 2.1.337 and received a connected MCP health status without a model key. It also checked six tools, unapproved apply denial, private output, client removal and continued browser access after disconnect. The same downloaded package completed MCP-driven provisioning, owner MFA, handover, installer removal and ordinary restart. A separate real-process regression verified that the bootstrap caller can exit and 600 keepalives plus client reconnects do not break setup. No model conversation was run.
 
