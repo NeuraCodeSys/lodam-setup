@@ -6,12 +6,34 @@ import { tmpdir } from "node:os";
 import { createServer } from "node:http";
 import {
   browserAddress,
+  updateBrowserAddress,
   readBrowserSession,
   checkBrowserSession,
   launchBrowser,
   openSetup,
 } from "../lib/browser.mjs";
 const token = "a".repeat(43);
+
+test("update links retain their validated URL type without mutating the session address", async () => {
+  const original = new URL("http://127.0.0.1:23456/#session=" + token);
+  for (const input of [original, original.href]) {
+    const updated = updateBrowserAddress(input);
+    assert.ok(updated instanceof URL);
+    assert.equal(updated.href, original.href + "&intent=update");
+    const calls = [];
+    await launchBrowser(updated, "linux", async (...args) => calls.push(args));
+    assert.deepEqual(calls[0].slice(0, 2), ["xdg-open", [updated.href]]);
+  }
+  assert.equal(original.hash, "#session=" + token);
+  for (const invalid of [
+    null,
+    {},
+    "https://remote.invalid/#session=" + token,
+    "http://127.0.0.1:23456/?forward=1#session=" + token,
+    original.href + "&unapproved=1",
+  ])
+    assert.throws(() => updateBrowserAddress(invalid));
+});
 async function profile(t) {
   const root = await fs.mkdtemp(join(tmpdir(), "lodam-browser-test-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));

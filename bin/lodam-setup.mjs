@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
 import { install, SetupError } from "../lib/install.mjs";
-import { openSetup, BrowserError } from "../lib/browser.mjs";
+import {
+  openSetup,
+  BrowserError,
+  launchBrowser,
+  updateBrowserAddress,
+} from "../lib/browser.mjs";
 import {
   startLocalSetup,
   setupProfile,
@@ -13,13 +18,18 @@ if (Number(process.versions.node.split(".")[0]) < 24) {
   process.exit(1);
 }
 const args = process.argv.slice(2);
+const updating = args[0] === "update";
+if (updating) {
+  args[0] = "install";
+  if (args.length === 1) args.push("--client", "none");
+}
 if (args.length === 1 && args[0] === "--version") {
-  console.log("0.1.3");
+  console.log("0.1.4");
   process.exit(0);
 }
 if (args.length === 0 || args[0] === "--help") {
   console.log(
-    "Usage: lodam-setup install --client claude|codex|none; lodam-setup open",
+    "Usage: lodam-setup install --client claude|codex|none; lodam-setup update [--client claude|codex|none]; lodam-setup open",
   );
   process.exit(0);
 }
@@ -45,7 +55,7 @@ if (args.length === 1 && args[0] === "open") {
     !["claude", "codex", "none"].includes(args[2])
   ) {
     console.error(
-      "Usage: lodam-setup install --client claude|codex|none; lodam-setup open",
+      "Usage: lodam-setup install --client claude|codex|none; lodam-setup update [--client claude|codex|none]; lodam-setup open",
     );
     process.exit(1);
   }
@@ -86,13 +96,23 @@ if (args.length === 1 && args[0] === "open") {
           console.log(
             "Starting the standalone installer and checking its browser connection...",
           );
-          await startLocalSetup(command);
+          await startLocalSetup(
+            command,
+            {},
+            updating
+              ? { launch: (url) => launchBrowser(updateBrowserAddress(url)) }
+              : {},
+          );
           console.log("Local setup is responding; the browser was opened.");
         },
         serverArgs: setupProfile().args,
       },
     );
-    if (result.client === "none")
+    if (updating && result.client === "none")
+      console.log(
+        "Review the existing-library update in the opened browser. No new library or client registration is required.",
+      );
+    else if (result.client === "none")
       console.log(
         JSON.stringify(
           {
@@ -110,9 +130,10 @@ if (args.length === 1 && args[0] === "open") {
         "Setup stays running independently. Open your client and ask it to continue after you approve the local plan.",
       );
     }
-    console.log(
-      "After verified handover, remove the temporary lodam-setup entry from your client.",
-    );
+    if (result.client !== "none")
+      console.log(
+        "After verified handover, remove the temporary lodam-setup entry from your client.",
+      );
   } catch (error) {
     console.error(
       error instanceof StartupError
