@@ -58,6 +58,8 @@ For a computer without Node/npm, download the matching compiled ZIP from [Releas
 
 The current testing build comes from source commit `a162b59bf6821b2720d103932c53d7884cf429ef`, published as [testing-a162b59bf682](https://github.com/NeuraCodeSys/lodam-setup/releases/tag/testing-a162b59bf682). Version 0.1.4 adds separate asset/PostgreSQL locations, administrator location visibility, reviewed storage relocation, existing-library updates and six group/claim administration MCP permissions. These builds remain unsigned testing software. Signed-in MCP clients use their own subscriptions; direct model APIs remain an explicit advanced choice.
 
+See [the v0.1.4 installation and permission test steps](docs/TEST-V0.1.4.md), including public-download and actual Claude Code health evidence. The pinned public bootstrap reports `0.1.4`; the Linux public package passed anonymous download, pinned integrity, native extraction, real client registration and six-tool/approval checks without a model key. No paid-model conversation was made.
+
 ### Clean reinstall
 
 A clean install creates a new empty library and new owner setup. Stop and close the old LoDAM launcher. Keep a verified backup and retain/rename the old installation and storage folders until the replacement is checked. Remove a consumed setup connector with `codex mcp remove lodam-setup` (or `claude mcp remove --scope user lodam-setup`), then run the pinned install command above. Choose **Install a new library**, an empty installation folder and empty asset/PostgreSQL folders. Enter owner details privately, review, complete MFA and hand over. Existing nonempty storage folders are not an import/migration mechanism. Delete old data only when you have chosen to discard it or verified its recovery.
