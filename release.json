@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "releaseTag": "testing-7e2130ab99c8",
-  "sourceCommit": "7e2130ab99c833c13ed43fcee952283e2edff713",
+  "releaseTag": "testing-17774b82cd63",
+  "sourceCommit": "17774b82cd635c8a3d411f90263a16d88b9560d7",
   "testing": true,
   "assets": {
     "linux-x64": {
-      "filename": "LoDAMSetup-linux-x64-7e2130ab99c8.zip",
-      "sha256": "05b7f0572db0c1f5ac0038db8ff223c3731c6773b3845a0849d5f06f29d5a5dc",
-      "bytes": 396609565
+      "filename": "LoDAMSetup-linux-x64-17774b82cd63.zip",
+      "sha256": "096de6e49169a6cc15273075db7d6c7fabb4be4b072b52c31b810278fa49e6ce",
+      "bytes": 396613170
     },
     "macos-arm64": {
-      "filename": "LoDAMSetup-macos-arm64-7e2130ab99c8.zip",
-      "sha256": "aeb35196f1eb01a16a6367c818098babdba9dad07695b3c1f815c378823f7fcd",
-      "bytes": 459220583
+      "filename": "LoDAMSetup-macos-arm64-17774b82cd63.zip",
+      "sha256": "c37a3eb861e6dc367b7a5852d3ab632d06bb9278baaf6eaab086389ba93b25ec",
+      "bytes": 459223540
     },
     "windows-x64": {
-      "filename": "LoDAMSetup-windows-x64-7e2130ab99c8.zip",
-      "sha256": "9a321c45efcdf6fb8058287ce59c34f69597469ad648e5e8576d68ccebc63f2b",
-      "bytes": 380350705
+      "filename": "LoDAMSetup-windows-x64-17774b82cd63.zip",
+      "sha256": "45c5ac5a76853de7bf9c8ab87b1fd5af0e97b79a93b392cca0f137a803354a44",
+      "bytes": 380351119
     },
     "macos-x64": {
-      "filename": "LoDAMSetup-macos-x64-7e2130ab99c8.zip",
-      "sha256": "49a62112fa3ad8bd7aba9927993cbd417c5fa18161212311011e36466eeb3b20",
-      "bytes": 461942529
+      "filename": "LoDAMSetup-macos-x64-17774b82cd63.zip",
+      "sha256": "36cd280412988cfea99865a394da487a80f7e355700ca38d1bd59efe2c9d9224",
+      "bytes": 461945695
     }
   }
 }

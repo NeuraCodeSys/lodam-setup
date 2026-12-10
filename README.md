@@ -7,7 +7,7 @@ Install the local setup MCP for the proprietary LoDAM DAM. Customers receive com
 Use a normal terminal with **Node.js 24 or newer**, npm and your Claude Code CLI installed. Claude uses its own sign-in/subscription; LoDAM does not request a model API key.
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.8.tar.gz install --client claude
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.9.tar.gz install --client claude
 ```
 
 This downloads the platform package, verifies its pinned size/SHA-256, extracts the bundled runtime, starts a standalone installer, verifies its authenticated local endpoint and opens the browser. Only then does it register `lodam-setup` in Claude's user configuration. No repository clone, GitHub sign-in, Java, Docker, PostgreSQL or Keycloak installation is required. The public bootstrap code is small; it does not contain the DAM source.
@@ -29,7 +29,7 @@ Then use the installed LoDAM application shortcut. Day-to-day DAM assistance has
 If a browser tab was closed, this optional recovery command reopens a responding setup screen. It is not a required installation step:
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.8.tar.gz open
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.9.tar.gz open
 ```
 
 Use the versioned URL: npm can reuse an older bootstrap from an unchanged `main` archive URL. Version 0.1.2 reads the owner-private current session, verifies its authenticated loopback endpoint and opens that session without printing the capability URL. It does not start another installer or approve changes. A closed session produces a fixed diagnostic instead. Do not post complete session links in chat or public issues.
@@ -41,7 +41,7 @@ This `open` command handles the current computer's default profile. Server/VM/Do
 For Codex, use the same installer with `--client codex`:
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.8.tar.gz install --client codex
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.9.tar.gz install --client codex
 ```
 
 For clients with their own configuration interface, `--client none` installs the native program and prints local stdio JSON. Keep that JSON in client settings rather than model chat. A client must be able to launch a local MCP program. A cloud-only website without that capability cannot execute it directly.
@@ -56,7 +56,7 @@ For a computer without Node/npm, download the matching compiled ZIP from [Releas
 
 ## Testing release status
 
-The current testing build comes from source commit `7e2130ab99c833c13ed43fcee952283e2edff713`, published as [testing-7e2130ab99c8](https://github.com/NeuraCodeSys/lodam-setup/releases/tag/testing-7e2130ab99c8). Version 0.1.8 adds a top-level mode switcher and one-click local runtime MCP connectors (**Connect Antigravity**, **Connect Codex**, **Connect Claude Code**, **Connect Gemini CLI** — zero copy-paste) in the installed DAM Assistant page, on top of v0.1.7's one-click setup AI client connectors and v0.1.6's actionable setup phases, live connection status and approval handoff. The catalog remains schema 40, so existing v0.1.5–v0.1.7 installations can update in place while preserving assets, catalog data, accounts and MFA.
+The current testing build comes from source commit `17774b82cd635c8a3d411f90263a16d88b9560d7`, published as [testing-17774b82cd63](https://github.com/NeuraCodeSys/lodam-setup/releases/tag/testing-17774b82cd63). Version 0.1.9 pre-fills a safe backup `.zip` destination in the in-place update form (also accepting writable folders and `~/` paths), fixes duplicate Antigravity MCP registration across legacy/global configs, separates expired/revoked entries into a collapsed past-connections drawer, and revokes prior same-name connections on one-click reconnect — building on v0.1.8's zero-copy-paste runtime MCP connectors and v0.1.7's one-click setup connectors. The catalog remains schema 40, so existing v0.1.5–v0.1.8 installations can update in place while preserving assets, catalog data, accounts and MFA.
 
 See [the v0.1.6 setup test steps](docs/TEST-V0.1.6.md). The final Linux package passed a clean installation using the browser approval handoff, real owner sign-in/MFA and SDK-driven verification/handover. The SDK received `COMPLETED / NONE` before transport cleanup; the named library then survived an ordinary restart. No manual JAR replacement or UI adapter was used. These remain unsigned testing builds. Native Windows/macOS execution and live-model conversations require separate evidence.
 
@@ -71,7 +71,7 @@ A clean install creates a new empty library and new owner setup. Stop and close 
 For a source and target with identical catalog migration inventories, the same native package offers **Update an existing library**. The bootstrap can select that screen directly:
 
 ```sh
-npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.8.tar.gz update --client codex
+npx --yes https://github.com/NeuraCodeSys/lodam-setup/archive/refs/tags/v0.1.9.tar.gz update --client codex
 ```
 
 Use `--client claude` for Claude Code. `update` without a client opens the guided browser update without registering a client. Select the existing installation and a new private backup file outside its folders. Stop and close LoDAM before applying. Local review/approval remains required; no new owner or organization is created. The current updater accepts identical catalog migrations, PostgreSQL major and Keycloak version; other migrations require separate verified procedures. It keeps a startup barrier during interruption and restores the previous program/settings if its pre-handover readiness validation fails.
