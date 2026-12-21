@@ -8,7 +8,7 @@ Install the proprietary LoDAM DAM from the matching native package. Application 
 
 The public Linux update catalog now points to this release. Existing compatible installations can use **Application update → Check for updates**; discovery does not need SSH or a GitHub login. This does not establish that a particular installation has already received its notification.
 
-The Apple Silicon Mac candidate is built and submitted to Apple; approval is pending. Windows and Intel Mac packaging fixes are undergoing local verification. Their download links will be added after verification. Windows will remain unsigned.
+Mac downloads are undergoing final runtime packaging checks and are not yet available. Windows packaging fixes are completing local verification. Download links will be added after verification. Windows will remain unsigned.
 
 Portable encrypted recovery remains a separate next-batch draft and is excluded from this installer. Native packages include their product runtimes; physical platform and live provider acceptance remain separate from replica checks.
 
