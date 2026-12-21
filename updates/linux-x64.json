@@ -1,0 +1,39 @@
+[
+  {
+    "tag_name": "testing-bc9337511ff1",
+    "draft": false,
+    "sourceEpoch": 1797891992,
+    "assets": [
+      {
+        "name": "LoDAM-release-signing-public.asc",
+        "size": 827,
+        "browser_download_url": "https://github.com/NeuraCodeSys/lodam-setup/releases/download/testing-bc9337511ff1/LoDAM-release-signing-public.asc"
+      },
+      {
+        "name": "LoDAMSetup-linux-x64-bc9337511ff1.update.json",
+        "size": 308,
+        "browser_download_url": "https://github.com/NeuraCodeSys/lodam-setup/releases/download/testing-bc9337511ff1/LoDAMSetup-linux-x64-bc9337511ff1.update.json"
+      },
+      {
+        "name": "LoDAMSetup-linux-x64-bc9337511ff1.update.json.asc",
+        "size": 228,
+        "browser_download_url": "https://github.com/NeuraCodeSys/lodam-setup/releases/download/testing-bc9337511ff1/LoDAMSetup-linux-x64-bc9337511ff1.update.json.asc"
+      },
+      {
+        "name": "LoDAMSetup-linux-x64-bc9337511ff1.zip",
+        "size": 924089487,
+        "browser_download_url": "https://github.com/NeuraCodeSys/lodam-setup/releases/download/testing-bc9337511ff1/LoDAMSetup-linux-x64-bc9337511ff1.zip"
+      },
+      {
+        "name": "LoDAMSetup-linux-x64-bc9337511ff1.zip.asc",
+        "size": 228,
+        "browser_download_url": "https://github.com/NeuraCodeSys/lodam-setup/releases/download/testing-bc9337511ff1/LoDAMSetup-linux-x64-bc9337511ff1.zip.asc"
+      },
+      {
+        "name": "LoDAMSetup-linux-x64-bc9337511ff1.zip.sha256",
+        "size": 104,
+        "browser_download_url": "https://github.com/NeuraCodeSys/lodam-setup/releases/download/testing-bc9337511ff1/LoDAMSetup-linux-x64-bc9337511ff1.zip.sha256"
+      }
+    ]
+  }
+]
