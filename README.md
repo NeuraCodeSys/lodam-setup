@@ -1,6 +1,20 @@
 # LoDAM Setup
 
-Install the local setup MCP for the proprietary LoDAM DAM. Customers receive compiled native software; the application source stays private.
+Install the proprietary LoDAM DAM from the matching native package. Application source stays private.
+
+## Current native testing download
+
+[Download signed Linux x64 — push 78](https://github.com/NeuraCodeSys/lodam-setup/releases/tag/testing-bc9337511ff1). Its archive, signed update descriptor and all payload hashes were independently verified before publication. Source: `bc9337511ff16e9277c10473bb462d5e488f98dd`.
+
+The public Linux update catalog now points to this release. Existing compatible installations can use **Application update → Check for updates**; discovery does not need SSH or a GitHub login. This does not establish that a particular installation has already received its notification.
+
+The Apple Silicon Mac candidate is built and submitted to Apple; approval is pending. Windows and Intel Mac packaging fixes are undergoing local verification. Their download links will be added after verification. Windows will remain unsigned.
+
+Portable encrypted recovery remains a separate next-batch draft and is excluded from this installer. Native packages include their product runtimes; physical platform and live provider acceptance remain separate from replica checks.
+
+## Historical npm bootstrap
+
+The pinned v0.1.9 instructions below install that historical release, not push 78. Use the current native Linux download above for this testing update. The versioned bootstrap and its immutable metadata remain available for reproducing older setup flows.
 
 ## Install with Claude Code
 
